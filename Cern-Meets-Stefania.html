@@ -1,0 +1,1609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142D4E">
+<title>Hello, CERN! — Stefania Gallo</title>
+<style>
+:root{--navy:#142D4E;--petrol:#176B78;--cyan:#65C7D0;--mist:#EAF1F5;--ink:#172B3E;--muted:#607486;--line:#d8e3e9;--white:#fff;--paper:#f7fafb;--shadow:0 18px 55px rgba(20,45,78,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}button,a{font:inherit}button{cursor:pointer}.brand{font-size:14px;font-weight:850;letter-spacing:.12em;color:var(--navy);white-space:nowrap}.brand span{color:var(--petrol)}.nav{display:flex;align-items:center;gap:4px;margin-left:auto}.nav button{border:0;background:transparent;color:#617386;padding:10px 12px;border-radius:8px;font-size:12px;font-weight:750;letter-spacing:.04em;transition:.2s}.nav button:hover,.nav button[aria-current=page]{background:var(--mist);color:var(--navy)}.nav button[aria-current=page]{box-shadow:inset 0 -2px var(--petrol)}.menu-toggle{display:none;margin-left:auto;border:1px solid var(--line);background:white;border-radius:8px;padding:9px 12px;color:var(--navy)}@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.eyebrow{color:var(--petrol);font-size:11px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:center;min-height:610px}.hero h1{font-size:clamp(58px,9vw,118px);line-height:.91;letter-spacing:-.075em;color:var(--navy);margin:18px 0 24px}.hero h1 em{font-style:normal;color:var(--petrol)}.lead{font-size:clamp(19px,2vw,25px);line-height:1.35;max-width:620px;color:#40586d}.hero-meta{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:25px 0 30px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{border:1px solid var(--navy);background:var(--navy);color:white;border-radius:5px;padding:13px 18px;font-size:12px;font-weight:800;letter-spacing:.04em;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px);background:var(--petrol)}.contact-btn{display:inline-flex;align-items:center;text-decoration:none;background:var(--petrol);border-color:var(--petrol);color:white;box-shadow:0 8px 22px rgba(23,107,120,.2)}.contact-btn:hover{background:var(--navy);color:white}.btn.secondary{background:transparent;color:var(--navy);border-color:#b8c8d2}.btn.secondary:hover{background:var(--mist)}.visual{position:relative;min-height:470px;border-radius:4px;background:linear-gradient(145deg,#e8f1f4,#d7e8ec);overflow:hidden;display:grid;place-items:center}.visual:before,.visual:after{content:"";position:absolute;border:1px solid rgba(23,107,120,.28);border-radius:50%;width:390px;height:390px}.visual:after{width:280px;height:280px}.orbit{position:absolute;width:470px;height:170px;border:1px solid rgba(23,107,120,.45);border-radius:50%;transform:rotate(-28deg)}.orbit.two{transform:rotate(55deg);width:420px;height:190px}.core{width:118px;height:118px;border-radius:50%;background:var(--navy);color:white;display:grid;place-items:center;text-align:center;font-size:11px;font-weight:800;letter-spacing:.12em;z-index:2;box-shadow:0 0 0 16px rgba(101,199,208,.18),0 0 0 38px rgba(101,199,208,.10)}.node{position:absolute;width:12px;height:12px;background:var(--cyan);border:3px solid white;border-radius:50%;box-shadow:0 0 0 5px rgba(23,107,120,.12)}.n1{top:20%;left:25%}.n2{right:18%;top:34%}.n3{bottom:19%;left:32%}.n4{right:30%;bottom:15%}.visual-label{position:absolute;bottom:22px;left:24px;color:#476577;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:white;border:1px solid var(--line);padding:26px;border-radius:5px;box-shadow:var(--shadow)}.panel h3{color:var(--navy);font-size:18px;margin:0 0 10px}.panel p{color:#5a6f80;font-size:14px;margin:0}.tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.tag{font-size:11px;font-weight:750;color:var(--petrol);background:#e9f5f5;padding:7px 10px;border-radius:3px}.date{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:850;color:var(--petrol)}.company{font-size:12px;color:var(--muted);margin-top:3px}.shell.why-view-active{height:auto;min-height:100dvh;grid-template-rows:var(--header-height,76px) auto auto}
+.shell.why-view-active 
+#why{
+ display:none;flex-direction:column;box-sizing:border-box;
+ padding:clamp(12px,2vh,22px) 0 clamp(8px,1.4vh,16px);
+ min-height:calc(100dvh - var(--header-height,76px) - 64px);height:auto
+}
+#why.active{display:flex}
+#why .why-columns{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:clamp(16px,2vw,24px);align-items:stretch;flex:1 1 auto;min-height:0
+}
+#why .why-area{
+ min-width:0;min-height:min-content;display:flex;flex-direction:column;box-sizing:border-box;
+ padding:clamp(18px,1.8vw,26px);border:1px solid var(--line);
+ border-radius:5px;background:#fff;box-shadow:var(--shadow)
+}
+#why .why-area--motivation{background:#fff;border-color:var(--line)}
+#why .why-area-head{flex:0 0 auto;margin-bottom:clamp(14px,1.8vh,22px)}
+#why .why-area h3{font-size:clamp(20px,1.8vw,24px);line-height:1.3;letter-spacing:-.025em;color:var(--navy);margin:0 0 6px;font-weight:800}
+#why .why-area-intro{font-size:14px;line-height:1.5;color:var(--muted);font-weight:600;margin:0}
+#why .why-items{
+ display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(10px,1.3vh,15px);
+ flex:1 1 auto;min-height:min-content
+}
+#why .why-item{
+ min-width:0;min-height:0;box-sizing:border-box;padding:clamp(14px,1.4vw,20px);
+ background:var(--mist);border:1px solid var(--line);
+ border-left:3px solid var(--petrol);border-radius:5px
+}
+#why .why-area--motivation .why-item{border-left-color:var(--cyan)}
+#why .why-item h4{font-size:clamp(15px,1.15vw,17px);line-height:1.3;color:var(--navy);font-weight:800;margin:0 0 6px}
+#why .why-item .why-lead{font-size:clamp(13px,.95vw,14px);line-height:1.5;color:var(--petrol);font-weight:750;margin:0 0 8px}
+#why .why-item p:last-child{font-size:clamp(13px,.95vw,14px);line-height:1.65;color:#5a6f80;margin:0}
+#why.why-animated .why-item{animation:whyItemEnter .68s cubic-bezier(.2,.7,.2,1) both}
+#why.why-animated .why-area:nth-child(1) .why-item:nth-child(1),
+#why.why-animated .why-area:nth-child(2) .why-item:nth-child(1){animation-delay:.08s}
+#why.why-animated .why-area:nth-child(1) .why-item:nth-child(2),
+#why.why-animated .why-area:nth-child(2) .why-item:nth-child(2){animation-delay:.22s}
+#why.why-animated .why-area:nth-child(1) .why-item:nth-child(3),
+#why.why-animated .why-area:nth-child(2) .why-item:nth-child(3){animation-delay:.36s}
+@keyframes whyItemEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-height:800px) and (min-width:761px){
+ #why{padding-top:8px;padding-bottom:6px}
+ #why .why-area{padding:clamp(13px,1.35vw,18px)}
+ #why .why-area-head{margin-bottom:10px}
+ #why .why-items{gap:8px}
+ #why .why-item{padding:clamp(11px,1.1vw,15px)}
+ #why .why-item h4{font-size:15px;margin-bottom:4px}
+ #why .why-item .why-lead{font-size:12.5px;line-height:1.4;margin-bottom:5px}
+ #why .why-item p:last-child{font-size:12.5px;line-height:1.42}
+}
+@media(max-height:800px) and (min-width:761px){
+ #why .why-area{padding:12px}
+ #why .why-area-head{margin-bottom:9px}
+ #why .why-items{gap:7px}
+ #why .why-item{padding:10px 12px}
+ #why .why-item h4{font-size:14px}
+ #why .why-item .why-lead{font-size:12px;line-height:1.38;margin-bottom:5px}
+ #why .why-item p:last-child{font-size:12px;line-height:1.42}
+}
+@media(max-height:760px) and (min-width:761px){
+ #why .why-area h3{font-size:18px}
+ #why .why-area-intro{font-size:12px}
+ #why .why-item h4{font-size:12.5px}
+ #why .why-item .why-lead{font-size:11px;line-height:1.3}
+ #why .why-item p:last-child{font-size:11px;line-height:1.32}
+}
+@media(max-height:680px) and (min-width:761px){
+ #why .why-area{padding:9px}
+ #why .why-area-head{margin-bottom:6px}
+ #why .why-items{gap:5px}
+ #why .why-item{padding:8px 10px}
+ #why .why-item h4{font-size:13px}
+ #why .why-item .why-lead{font-size:11.5px;line-height:1.32;margin-bottom:4px}
+ #why .why-item p:last-child{font-size:11.5px;line-height:1.32}
+}
+@media(max-width:760px){
+ #why{height:auto;min-height:calc(100dvh - var(--header-height));padding:58px 0 30px}
+ #why .why-columns{grid-template-columns:minmax(0,1fr);gap:16px;flex:0 0 auto}
+ #why .why-area{padding:20px;height:auto}
+ #why .why-area-head{margin-bottom:14px}
+ #why .why-area h3{font-size:21px}
+ #why .why-items{grid-template-rows:none;gap:10px}
+ #why .why-item{min-height:0;padding:15px}
+ #why .why-item h4{font-size:16px}
+ #why .why-item .why-lead{font-size:13px}
+ #why .why-item p:last-child{font-size:13.5px;line-height:1.6}
+}
+@media(prefers-reduced-motion:reduce){
+ #why.why-animated .why-item{animation:none!important;opacity:1!important;transform:none!important}
+}
+
+@media(max-width:900px){.nav button{padding:9px 8px;font-size:10px}.hero{grid-template-columns:1fr;min-height:0}.visual{min-height:350px}}
+@media(max-width:640px){.brand{font-size:12px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:64px;left:0;right:0;background:white;border-bottom:1px solid var(--line);padding:10px 14px 16px;grid-template-columns:repeat(3,1fr);box-shadow:var(--shadow)}.nav.open{display:grid}.nav button{font-size:10px}.hero h1{font-size:68px}.visual{min-height:300px}.grid2,.toolkit{grid-template-columns:1fr}.matrix{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Small subject icons in the About Me cards */
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:760px){
+ 
+}
+@media(max-width:560px){
+ 
+}
+.brand{text-decoration:none}
+@media(max-width:900px){
+ 
+ 
+}
+@media(max-width:560px){
+ 
+ 
+ 
+}
+
+
+/* Consolidated responsive layout: Home and About are viewport presentations */
+:root{--header-height:76px}
+html,body{width:100%;max-width:100%;margin:0}
+body{overflow-x:clip}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (min-width:761px) and (min-height:620px){
+ .page#home{height:calc(100dvh - var(--header-height));min-height:0;max-height:none;padding:clamp(46px,7vh,66px) 0 clamp(14px,2vh,22px);margin:0;overflow:visible}
+ .page#home.active{display:block}
+ .page#home .hero{height:100%;min-height:0;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:clamp(26px,4vw,60px);align-items:center}
+ .page#home .hero>div:first-child{min-width:0}
+ .page#home .hero h1{font-size:clamp(58px,7.8vw,112px);margin:clamp(10px,1.8vh,18px) 0 clamp(14px,2.4vh,24px)}
+ .page#home .lead{font-size:clamp(18px,1.8vw,25px);line-height:1.35}
+ .page#home .hero-meta{margin:clamp(16px,2.4vh,25px) 0 clamp(18px,2.8vh,30px);line-height:1.5}
+ .page#home .visual{width:100%;height:min(66vh,100%);min-height:0;max-height:100%;aspect-ratio:1/1}
+ .page#home .visual:before{width:min(72%,390px);height:auto;aspect-ratio:1}
+ .page#home .visual:after{width:min(52%,280px);height:auto;aspect-ratio:1}
+ .page#home .orbit{width:min(88%,470px);height:auto;aspect-ratio:2.76}
+ .page#home .orbit.two{width:min(80%,420px);height:auto;aspect-ratio:2.2}
+ 
+ 
+ .page#why{grid-row:1;height:100%;min-height:0;max-height:none;margin:0;overflow:visible}
+ #why{height:100%;min-height:0}
+ 
+ 
+ 
+}
+@media (min-width:761px) and (max-width:1100px) and (min-height:620px){
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ .page#home .hero{grid-template-columns:minmax(0,1fr) minmax(270px,.85fr);gap:24px}
+ .page#home .visual{height:min(58vh,100%)}
+}
+@media (min-width:761px) and (max-height:700px){
+ .page#home{padding-top:48px;padding-bottom:10px}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ .page#home .hero h1{font-size:clamp(54px,7vw,88px);margin:8px 0 14px}
+ .page#home .hero-meta{margin:14px 0 18px}
+ .page#home .visual{height:min(58vh,100%)}
+}
+@media (max-width:760px){
+ :root{--header-height:65px}
+ 
+ .page#home{height:auto;min-height:calc(100dvh - var(--header-height));max-height:none;padding:58px 0 30px}
+ .page#home .hero{grid-template-columns:1fr;min-height:0;gap:24px}
+ .page#home .hero h1{font-size:clamp(58px,12vw,78px)}
+ .page#home .visual{height:auto;min-height:clamp(250px,55vw,360px)}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+}
+@media(max-width:480px){
+ 
+ 
+}
+
+/* Header / content / footer viewport architecture */
+
+
+
+
+
+@media (min-width:761px) and (min-height:620px){
+ .page#home{
+  grid-row:1;
+  height:100%;
+  min-height:0;
+  max-height:none;
+  padding-top:clamp(12px,2.2vh,24px);
+  padding-bottom:clamp(8px,1.4vh,16px);
+  margin:0;
+  overflow:visible;
+ }
+ .page#home.active{display:block}
+ 
+ 
+ .page#home .hero{
+  height:100%;
+  min-height:0;
+  max-height:100%;
+  align-items:center;
+ }
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+}
+@media (min-width:761px) and (max-height:760px){
+ .page#home{padding-top:8px;padding-bottom:6px}
+ .page#home .hero{gap:clamp(18px,2.5vw,34px)}
+ .page#home .hero h1{margin:7px 0 12px}
+ .page#home .hero-meta{margin:10px 0 14px}
+ .page#home .visual{height:min(52vh,100%)}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+}
+@media (max-width:760px){
+ 
+ 
+ 
+ .page#home{height:auto;min-height:calc(100dvh - var(--header-height,65px) - 56px);max-height:none;padding:58px 0 28px}
+ 
+ 
+}
+
+/* About Me — final hierarchy and balanced card composition */
+@media (min-width:761px) and (min-height:620px){
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+}
+@media (min-width:761px) and (max-height:760px){
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+}
+
+@keyframes aboutCardEnter{
+ from{opacity:0;transform:translateY(18px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+
+@media(prefers-reduced-motion:reduce){
+ 
+}
+
+/* About Me — content-led layout correction; scoped exclusively to this section */
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media(min-width:1100px){
+  
+}
+@media(max-width:900px){
+  
+  
+}
+@media(max-width:760px){
+  
+  
+  
+  
+  
+}
+@media(max-width:560px){
+  
+  
+  
+  
+}
+@media(max-height:700px) and (min-width:761px){
+  
+  
+  
+  
+}
+@keyframes aboutCardEnter{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+
+@media(prefers-reduced-motion:reduce){
+  
+}
+
+
+/* About Me — equal card dimensions through the shared natural grid row */
+
+
+@media(max-width:760px){
+  
+  
+}
+
+
+/* About Me — align its heading with the shared section heading rule */
+@media (min-width:761px) and (min-height:620px){
+  
+  
+  
+}
+/* Experience — connected professional journey */
+#experience{display:none;flex-direction:column;min-width:0}
+#experience.active{display:flex}
+#experience .experience-heading{flex:0 0 auto;margin-bottom:clamp(14px,1.8vh,22px)}
+#experience .experience-timeline{
+ position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:clamp(15px,1.7vw,24px);align-items:stretch;padding-top:23px
+}
+#experience .experience-timeline::before{
+ content:"";position:absolute;z-index:0;top:8px;left:8%;right:8%;height:1px;
+ background:linear-gradient(90deg,var(--petrol),var(--cyan),var(--petrol));
+ transform:scaleX(0);transform-origin:left;animation:journeyLineIn .9s .1s ease forwards
+}
+#experience .experience-card{
+ position:relative;z-index:1;display:flex;flex-direction:column;min-width:0;
+ padding:clamp(17px,1.75vw,24px);background:#fff;border:1px solid var(--line);
+ border-radius:10px;box-shadow:0 5px 20px rgba(20,45,78,.055);
+ opacity:0;animation:journeyStageIn .65s cubic-bezier(.22,.7,.25,1) forwards
+}
+#experience .experience-card--02{animation-delay:130ms}
+#experience .experience-card--03{
+ border-color:rgba(23,107,120,.48);border-top:3px solid var(--petrol);
+ background:linear-gradient(155deg,#fff 0%,#f0f7f8 100%);
+ box-shadow:0 12px 30px rgba(16,42,67,.12);transform:translateY(-5px);
+ animation-delay:260ms
+}
+#experience .experience-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+#experience .experience-number{
+ position:relative;display:grid;place-items:center;width:31px;height:31px;
+ border:1px solid var(--petrol);border-radius:50%;background:var(--paper);
+ color:var(--petrol);font-size:10px;font-weight:800;letter-spacing:.04em
+}
+#experience .experience-number::before{
+ content:"";position:absolute;top:-21px;left:50%;width:7px;height:7px;
+ border:1px solid var(--cyan);border-radius:50%;background:#fff;transform:translateX(-50%)
+}
+#experience .experience-period{color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.05em;white-space:nowrap}
+#experience .experience-visual{
+ position:relative;display:flex;align-items:center;justify-content:center;height:clamp(105px,13vh,135px);
+ margin:0 -4px 14px;overflow:hidden;border-radius:6px
+}
+#experience .market-visual{background:linear-gradient(135deg,#edf5f6,#f7fafb)}
+#experience .people-visual{background:linear-gradient(135deg,#eaf3f5,#dfeef0)}
+#experience .systems-visual{background:linear-gradient(135deg,#102844,#183e55)}
+#experience .experience-visual svg{width:100%;height:100%;max-width:360px}
+#experience .experience-visual>span{
+ position:absolute;right:10px;bottom:7px;font-size:8px;font-weight:850;
+ letter-spacing:.16em;color:#176b78;opacity:.8
+}
+#experience .systems-visual>span{color:#a8e8ee}
+#experience .experience-current{
+ align-self:flex-start;margin:-2px 0 9px;padding:4px 7px;border-radius:2px;
+ background:#e2f2f3;color:var(--petrol);font-size:8px;font-weight:850;letter-spacing:.13em
+}
+#experience .experience-company{margin:0 0 6px;color:var(--petrol);font-size:10px;font-weight:850;letter-spacing:.15em}
+#experience .experience-role{margin:0;color:var(--navy);font-size:clamp(15px,1.35vw,19px);line-height:1.25;letter-spacing:-.025em}
+#experience .experience-headline{margin:11px 0 7px;color:var(--petrol);font-size:clamp(14px,1.3vw,17px);font-weight:700;line-height:1.3;letter-spacing:-.015em}
+#experience .experience-summary{margin:0 0 14px;color:#52697a;font-size:12px;line-height:1.55}
+#experience .experience-skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+#experience .experience-skills span{
+ display:inline-flex;align-items:center;padding:4px 7px;border-left:2px solid #8dcbd0;
+ background:#f3f8f9;color:#52697a;font-size:9px;line-height:1.25
+}
+#experience .experience-tools{margin:12px 0 0;padding-top:9px;border-top:1px solid var(--line);color:var(--navy);font-size:10px;line-height:1.45}
+#experience .experience-tools span{margin-right:6px;color:var(--petrol);font-size:8px;font-weight:850;letter-spacing:.13em}
+#experience .experience-more{display:flex;justify-content:center;margin:clamp(12px,1.5vh,18px) 0 10px}
+#experience .experience-toggle{min-width:245px;cursor:pointer;text-align:center}
+#experience .experience-switcher{display:block;overflow:visible}
+#experience .experience-overview{display:block;opacity:1;transform:translateY(0);transition:opacity .22s ease,transform .22s ease}
+#experience .experience-full{display:none;opacity:0;transform:translateY(8px);transition:opacity .22s ease,transform .22s ease}
+#experience.is-full .experience-overview{display:none}
+#experience.is-full .experience-full{display:block;opacity:1;transform:translateY(0)}
+#experience .timeline{display:grid;gap:12px}
+#experience .job{background:#fff;border:1px solid var(--line);border-left:4px solid #b9dce0;border-radius:5px;overflow:hidden}
+#experience .job[open]{border-left-color:var(--petrol);box-shadow:var(--shadow)}
+#experience .job summary{list-style:none;cursor:default;padding:15px 22px 8px;display:grid;grid-template-columns:125px minmax(0,1fr);gap:14px;align-items:start}
+#experience .job summary::-webkit-details-marker{display:none}
+#experience .job summary:after{content:none}
+#experience .job .date{text-align:left;white-space:nowrap}
+#experience .job .jobtitle{font-weight:700}
+#experience .job .jobbody{padding:0 22px 16px 161px}
+#experience .responsibility-group{margin:0 0 13px}
+#experience .responsibility-group h4{margin:0 0 7px;color:var(--petrol);font-size:11px;font-weight:850;letter-spacing:.07em;text-transform:uppercase}
+#experience .job .jobbody ul{margin:0 0 9px;padding-left:18px}
+#experience .job .jobbody li{margin:0 0 6px}
+#experience .job .tagrow{display:flex;flex-wrap:wrap;gap:7px}
+#experience .job .tag{display:inline-block;padding:4px 8px;border:1px solid var(--line);border-radius:3px;color:var(--petrol);font-size:11px}
+@keyframes journeyLineIn{to{transform:scaleX(1)}}
+@keyframes journeyStageIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){
+ #experience{height:auto;min-height:0}
+ #experience .experience-timeline{grid-template-columns:minmax(0,1fr);gap:13px;padding:0 0 0 22px}
+ #experience .experience-timeline::before{top:10px;bottom:10px;left:7px;right:auto;width:1px;height:auto;transform:scaleY(0);transform-origin:top;animation:journeyLineVertical .9s .1s ease forwards}
+ #experience .experience-card{padding:17px 19px}
+ #experience .experience-card--03{transform:none}
+ #experience .experience-card-top{margin-bottom:8px}
+ #experience .experience-number::before{top:50%;left:-17px;transform:translateY(-50%)}
+ #experience .experience-visual{height:clamp(100px,22vw,145px);margin-bottom:12px}
+ #experience .experience-summary{margin-bottom:12px}
+}
+@keyframes journeyLineVertical{to{transform:scaleY(1)}}
+@media(max-width:760px){
+ #experience .experience-toggle{width:min(100%,360px)}
+ #experience .job summary{grid-template-columns:112px minmax(0,1fr);gap:10px;padding:14px 16px 8px}
+ #experience .job .jobbody{padding:0 16px 15px 138px}
+ #experience .job .date{font-size:12px}
+}
+@media(max-width:560px){
+ #experience .experience-heading{margin-bottom:16px}
+ #experience .experience-card{padding:15px 16px}
+ #experience .experience-visual{height:112px}
+ #experience .experience-role{font-size:17px}
+ #experience .experience-summary{font-size:11.5px}
+ #experience .job summary{grid-template-columns:1fr;gap:5px}
+ #experience .job .jobbody{padding:0 16px 15px}
+}
+@media(prefers-reduced-motion:reduce){
+ #experience .experience-switcher,#experience .experience-overview,#experience .experience-full{transition:none}
+ #experience .experience-card{animation:none;opacity:1;transform:none}
+ #experience .experience-timeline::before{animation:none;transform:none}
+}
+
+/* Skills two-column composition — scoped to the Skills section */
+#skills{
+  min-height:calc(100svh - 137px);
+  height:calc(100svh - 137px);
+  padding:clamp(12px,1.8vh,20px) 0 7px;
+  display:none;flex-direction:column;gap:0;
+}
+#skills.active{display:flex}
+#skills .skills-dashboard{
+  flex:1 1 auto;min-height:0;display:grid;
+  grid-template-columns:minmax(0,1.72fr) minmax(245px,1fr);
+  align-items:center;column-gap:clamp(18px,2.4vw,36px);
+}
+#skills .skills-map-wrap{width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+#skills .skills-map{display:block;width:100%;height:100%;max-height:100%;overflow:visible}
+#skills .skills-map-mobile{display:none}
+#skills .skills-statement{
+  align-self:center;max-width:390px;width:100%;box-sizing:border-box;margin:0;
+  padding:clamp(18px,2vw,26px) clamp(18px,2.2vw,28px);
+  color:#526b7d;background:var(--mist);border-left:3px solid var(--petrol);
+  border-radius:3px 10px 10px 3px;
+  font-size:clamp(15px,1.25vw,18px);line-height:1.8;
+  font-weight:400;letter-spacing:.005em;
+}
+#skills .skills-statement strong{color:var(--navy);font-weight:700}
+#skills .map-line{fill:none;stroke:#9bbdc5;stroke-width:1.45;stroke-linecap:round;stroke-dasharray:220;stroke-dashoffset:220}
+#skills .map-hub{opacity:0;transform-box:fill-box;transform-origin:center}
+#skills .map-hub circle:first-child{fill:var(--navy)}
+#skills .map-hub .hub-ring{fill:none;stroke:var(--cyan);stroke-width:1.5;stroke-opacity:.55}
+#skills .hub-title{fill:#fff;font-size:15px;font-weight:850;letter-spacing:1.05px}
+#skills .map-branch{opacity:0;transform-box:fill-box;transform-origin:center}
+#skills .map-branch circle{fill:var(--cyan);stroke:#fff;stroke-width:2}
+#skills .map-category{fill:var(--navy);font-size:14px;font-weight:800;letter-spacing:.005em}
+#skills .map-skills{fill:#526b7d;font-size:11.5px;font-weight:520}
+#skills .map-branch .branch-rule{stroke:#c8dce2;stroke-width:1}
+#skills.skills-animated .map-hub{animation:skillsHubIn .7s ease-out both}
+#skills.skills-animated .map-line{animation:skillsLinesIn .68s cubic-bezier(.2,.7,.2,1) forwards}
+#skills.skills-animated .map-line-1{animation-delay:.18s}
+#skills.skills-animated .map-line-2{animation-delay:.24s}
+#skills.skills-animated .map-line-3{animation-delay:.30s}
+#skills.skills-animated .map-line-4{animation-delay:.36s}
+#skills.skills-animated .map-line-5{animation-delay:.42s}
+#skills.skills-animated .map-line-6{animation-delay:.48s}
+#skills.skills-animated .map-branch{animation:skillsNodeIn .42s ease-out forwards}
+#skills.skills-animated .map-branch-1{animation-delay:.54s}
+#skills.skills-animated .map-branch-2{animation-delay:.60s}
+#skills.skills-animated .map-branch-3{animation-delay:.66s}
+#skills.skills-animated .map-branch-4{animation-delay:.72s}
+#skills.skills-animated .map-branch-5{animation-delay:.78s}
+#skills.skills-animated .map-branch-6{animation-delay:.84s}
+#skills .skill-text{opacity:0}
+#skills.skills-animated .skill-text{animation:skillsTextIn .35s ease-out forwards}
+#skills.skills-animated .map-branch-1 .skill-text{animation-delay:.70s}
+#skills.skills-animated .map-branch-2 .skill-text{animation-delay:.76s}
+#skills.skills-animated .map-branch-3 .skill-text{animation-delay:.82s}
+#skills.skills-animated .map-branch-4 .skill-text{animation-delay:.88s}
+#skills.skills-animated .map-branch-5 .skill-text{animation-delay:.94s}
+#skills.skills-animated .map-branch-6 .skill-text{animation-delay:1s}
+@keyframes skillsHubIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes skillsLinesIn{to{stroke-dashoffset:0}}
+@keyframes skillsNodeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes skillsTextIn{to{opacity:1}}
+@media(max-height:760px) and (min-width:761px){
+ #skills{min-height:calc(100svh - 128px);height:calc(100svh - 128px);padding-top:8px;padding-bottom:4px}
+ #skills .map-category{font-size:13px}
+ #skills .map-skills{font-size:10.8px}
+ #skills .skills-statement{font-size:clamp(13px,1.15vw,15px);line-height:1.65}
+}
+@media(max-width:760px){
+ #skills{height:auto;min-height:calc(100svh - 120px);padding:30px 0 22px;display:none;gap:0}
+ #skills.active{display:flex}
+ #skills .skills-dashboard{display:flex;flex-direction:column;align-items:stretch;gap:22px;flex:0 0 auto}
+ #skills .skills-map-wrap{display:block;height:auto}
+ #skills .skills-map-desktop{display:none}
+ #skills .skills-map-mobile{display:block;width:100%;height:auto}
+ #skills .map-category{font-size:13px}
+ #skills .map-skills{font-size:11.5px}
+ #skills .hub-title{font-size:13px}
+ #skills .skills-statement{max-width:none;width:100%;padding:18px 18px 18px 20px;font-size:15px;line-height:1.75}
+}
+@media(prefers-reduced-motion:reduce){
+ #skills .map-hub,#skills .map-line,#skills .map-branch,#skills .skill-text{animation:none!important;opacity:1!important;transform:none!important}
+ #skills .map-line{stroke-dashoffset:0!important}
+}
+
+
+
+/* About — visual storytelling layout */
+#about{display:none;flex-direction:column;box-sizing:border-box;min-width:0;height:100%;min-height:0;padding:clamp(18px,2.4vh,28px) 0 12px}
+#about.active{display:flex}
+#about .about-top{display:block;flex:0 0 auto;margin:0 0 clamp(16px,2vh,22px)}
+#about .about-title-block{min-width:0}
+#about .about-title-block h2{margin:0}
+#about .about-tagline{margin-top:10px!important;font-size:clamp(15px,1.45vw,18px)!important;color:var(--petrol)!important;font-weight:550!important;letter-spacing:.005em!important}
+#about .about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.2vw,30px);flex:1 1 auto;min-height:0;align-items:stretch}
+#about .about-panel{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:#fff;border-radius:12px;border:1px solid rgba(216,227,233,.85)}
+#about .professional-panel{background:linear-gradient(145deg,#f8fbfc 0%,#edf4f6 100%)}
+#about .personal-panel{background:#0e223b;border-color:#183b54;color:#fff}
+#about .about-visual{position:relative;flex:0 0 auto;height:clamp(170px,23vh,220px);overflow:hidden}
+#about .professional-visual{background:radial-gradient(ellipse at 50% 48%,#e5f5f6 0%,#dcecef 48%,#eaf1f5 100%)}
+#about .cosmos-visual{background:#102541}
+#about .about-visual svg{display:block;width:100%;height:100%}
+#about .visual-caption{position:absolute;left:22px;bottom:15px;color:#176b78;font-size:9px;font-weight:800;letter-spacing:.17em}
+#about .cosmos-visual .visual-caption{color:#a8e8ee}
+#about .about-copy{display:flex;flex:1 1 auto;flex-direction:column;align-items:flex-start;padding:clamp(19px,2vw,26px) clamp(21px,2.2vw,30px) clamp(20px,2.2vw,28px)}
+#about .about-label{margin-bottom:12px;color:var(--petrol);font-size:10px;font-weight:800;letter-spacing:.16em}
+#about .about-label span{padding:0 5px;color:var(--cyan)}
+#about .personal-panel .about-label{color:#8ddde3}
+#about .about-copy h3{margin:0 0 13px;color:var(--navy);font-size:clamp(19px,2vw,23px);line-height:1.25;letter-spacing:-.025em}
+#about .personal-panel .about-copy h3{color:#fff}
+#about .about-copy p{max-width:58ch;margin:0;color:#526a7c;font-size:14px;line-height:1.62}
+#about .about-copy p+p{margin-top:10px}
+#about .personal-panel .about-copy p{color:#c2d2df}
+#about .about-keywords{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:auto;padding-top:18px;color:var(--navy);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+#about .about-keywords i{font-style:normal;color:var(--cyan);font-size:14px}
+#about .personal-panel .about-keywords{color:#d8edf0}
+#about .about-panel.about-enter .about-visual{animation:aboutVisualIn .8s cubic-bezier(.2,.7,.25,1) both}
+#about .about-panel.about-enter .about-copy{animation:aboutCopyIn .72s .13s cubic-bezier(.2,.7,.25,1) both}
+#about .about-panel:nth-child(2).about-enter .about-visual{animation-delay:130ms}
+#about .about-panel:nth-child(2).about-enter .about-copy{animation-delay:250ms}
+@keyframes aboutVisualIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+@keyframes aboutCopyIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){
+ #about{height:auto;min-height:0;padding:32px 0 24px}
+ #about .about-grid{grid-template-columns:minmax(0,1fr);flex:0 0 auto;gap:18px}
+ #about .about-visual{height:clamp(180px,34vw,245px)}
+ #about .about-copy{padding:22px 24px 24px}
+ #about .about-keywords{margin-top:14px}
+}
+@media(max-width:560px){
+ #about .about-top{margin-bottom:18px}
+ #about .about-visual{height:190px}
+ #about .about-copy{padding:19px 20px 21px}
+ #about .about-copy p{font-size:13.5px;line-height:1.58}
+ #about .visual-caption{left:17px;bottom:12px;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ #about .about-panel.about-enter .about-visual,
+ #about .about-panel.about-enter .about-copy{animation:none!important;opacity:1!important;transform:none!important}
+}
+/* Global layout architecture: fixed header, flexible content and compact footer */
+:root{--header-height:76px;--footer-height:38px}
+html,body{width:100%;max-width:100%;min-height:100%;margin:0}
+body{overflow-x:clip}
+.nav a{
+ display:inline-flex;align-items:center;text-decoration:none;color:#617386;
+ padding:10px 12px;border-radius:8px;font-size:12px;font-weight:750;
+ letter-spacing:.04em;transition:.2s
+}
+.nav a:hover{background:var(--mist);color:var(--navy)}
+.nav a:focus-visible,.nav button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.page,.page *{min-width:0}
+.page svg{max-width:100%}
+#home{min-height:calc(100dvh - var(--header-height) - var(--footer-height));height:auto;padding-top:clamp(28px,4.5vh,52px);padding-bottom:12px}
+#home .hero{height:100%;min-height:0}
+#skills{height:auto;min-height:calc(100dvh - var(--header-height) - var(--footer-height));padding:clamp(14px,2vh,22px) 0 8px}
+#why{display:none;flex-direction:column;box-sizing:border-box;height:100%;min-height:0;padding:clamp(14px,2vh,22px) 0 8px}
+#why.active{display:flex}
+#why .why-columns{flex:1 1 auto;min-height:0}
+#why .why-area{min-height:0}
+#why .why-items{min-height:0}
+#why .why-item{min-height:0}
+.shell.experience-expanded 
+.shell.experience-expanded #experience{height:auto;min-height:calc(100dvh - var(--header-height) - var(--footer-height))}
+.shell.experience-expanded #experience .experience-full{padding-bottom:20px}
+@media(max-height:800px) and (min-width:761px){
+ 
+ #why{padding-top:8px;padding-bottom:5px}
+ #why .why-area{padding:12px}
+ #why .why-area-head{margin-bottom:8px}
+ #why .why-items{gap:7px}
+ #why .why-item{padding:10px 12px}
+ #why .why-item h4{font-size:14px;margin-bottom:4px}
+ #why .why-item .why-lead{font-size:12px;line-height:1.38;margin-bottom:5px}
+ #why .why-item p:last-child{font-size:12px;line-height:1.42}
+ #experience .experience-card{min-height:0;padding:16px}
+ #experience .experience-card-top{margin-bottom:16px}
+ #experience .experience-summary{margin:10px 0 14px;font-size:12px}
+}
+@media(max-height:680px) and (min-width:761px){
+ #why .why-area{padding:9px}
+ #why .why-area-head{margin-bottom:6px}
+ #why .why-items{gap:5px}
+ #why .why-item{padding:8px 10px}
+ #why .why-item h4{font-size:13px}
+ #why .why-item .why-lead{font-size:11.5px;line-height:1.32;margin-bottom:4px}
+ #why .why-item p:last-child{font-size:11.5px;line-height:1.32}
+}
+@media(max-width:900px) and (min-width:761px){
+ #why{height:auto;min-height:0}
+ #why .why-columns{grid-template-columns:minmax(0,1fr);flex:0 0 auto;gap:14px}
+ #why .why-area{height:auto;min-height:0}
+ #why .why-items{grid-template-rows:none;min-height:0}
+}
+@media(max-width:1100px) and (min-width:761px){
+}
+@media(max-width:900px){
+ 
+ .nav button,.nav a{padding:9px 8px;font-size:10px}
+}
+@media(max-width:900px){
+ main{height:auto;min-height:0;flex:1 0 auto}
+ .page{height:auto;min-height:calc(100dvh - var(--header-height) - var(--footer-height))}
+}
+@media(max-width:760px){
+ :root{--header-height:65px;--footer-height:38px}
+ 
+ .nav{display:none;position:absolute;top:calc(var(--header-height) - 1px);left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px 16px;grid-template-columns:repeat(3,minmax(0,1fr));box-shadow:var(--shadow)}
+ .nav.open{display:grid}
+ .nav button,.nav a{justify-content:center;text-align:center;font-size:10px;padding:10px 5px}
+ 
+ 
+ 
+ 
+ 
+ #home{min-height:0;padding-top:32px}
+ #home .hero{height:auto;grid-template-columns:1fr;gap:24px}
+ #home .visual{height:auto;min-height:clamp(250px,55vw,360px)}
+ 
+ 
+ #skills{height:auto;min-height:0;padding:32px 0 24px}
+ #skills .skills-dashboard{display:flex;flex-direction:column;gap:22px}
+ #why{height:auto;min-height:0;padding:32px 0 24px}
+ #why .why-columns{grid-template-columns:minmax(0,1fr);flex:0 0 auto}
+ #why .why-area{height:auto;min-height:0}
+ #why .why-items{grid-template-rows:none;min-height:0}
+ #experience .experience-timeline{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){}
+
+/* Global layout architecture: fixed header, flexible content and compact footer */
+:root{--header-height:76px;--footer-height:38px}
+html,body{width:100%;max-width:100%;min-height:100%;margin:0}
+body{overflow-x:clip}
+.shell{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.topbar{
+ position:fixed!important;top:0!important;left:0!important;right:0!important;
+ z-index:1000!important;width:100%;height:var(--header-height)!important;
+ box-sizing:border-box;background:rgba(255,255,255,.94);
+ backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+ display:flex;align-items:center;padding:0 clamp(18px,5vw,76px);gap:28px
+}
+main{
+ position:relative;flex:1 0 auto;width:100%;max-width:1440px;
+ min-width:0;height:calc(100dvh - var(--header-height) - var(--footer-height));
+ min-height:calc(100dvh - var(--header-height) - var(--footer-height));
+ margin:var(--header-height) auto 0;padding:0 clamp(18px,5vw,76px);
+ display:grid;grid-template-rows:minmax(0,1fr)
+}
+.page{
+ grid-row:1;display:none;box-sizing:border-box;width:100%;min-width:0;
+ min-height:0;height:100%;margin:0;padding:clamp(18px,2.5vh,30px) 0 12px;
+ animation:enter .35s ease both
+}
+.page.active{display:block}
+.footer{
+ flex:0 0 auto;width:100%;min-width:0;box-sizing:border-box;
+ display:flex;align-items:center;justify-content:flex-start;
+ padding:7px clamp(18px,5vw,76px);
+ margin:0;border-top:1px solid var(--line);color:var(--muted);
+ font-size:9.5px;line-height:1.35;letter-spacing:.015em;background:transparent
+}
+/* Shared section heading system; Home retains its separate hero typography */
+.section-head{display:block;min-width:0;margin:0 0 clamp(16px,2.2vh,26px);text-align:left}
+.section-head>div{width:100%;min-width:0}
+.section-head h2{
+ margin:0;color:var(--navy);font-family:inherit;
+ font-size:clamp(38px,5vw,64px);font-weight:800;line-height:1.04;
+ letter-spacing:-.055em;text-align:left;overflow-wrap:anywhere
+}
+.section-head p{
+ max-width:none;width:100%;margin:9px 0 0;color:var(--muted);
+ font-family:inherit;font-size:14px;font-weight:400;line-height:1.65;
+ letter-spacing:0;text-align:left
+}
+
+
+
+.nav a{
+ display:inline-flex;align-items:center;text-decoration:none;color:#617386;
+ padding:10px 12px;border-radius:8px;font-size:12px;font-weight:750;
+ letter-spacing:.04em;transition:.2s
+}
+.nav a:hover{background:var(--mist);color:var(--navy)}
+.nav a:focus-visible,.nav button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+.nav .contact-nav {
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:10px 16px;margin-left:4px;border-radius:8px;
+ background:var(--petrol);color:#fff;font-size:10px;font-weight:800;
+ letter-spacing:.05em;text-decoration:none;transition:background .2s,color .2s;
+}
+.nav .contact-nav:hover {background:var(--navy);color:#fff}
+.nav .contact-nav:focus-visible {outline:2px solid var(--cyan);outline-offset:3px}
+
+.page,.page *{min-width:0}
+.page svg{max-width:100%}
+#home{min-height:calc(100dvh - var(--header-height) - var(--footer-height));height:auto;padding-top:clamp(28px,4.5vh,52px);padding-bottom:12px}
+#home .hero{height:100%;min-height:0}
+#skills{height:auto;min-height:calc(100dvh - var(--header-height) - var(--footer-height));padding:clamp(14px,2vh,22px) 0 8px}
+#why{display:none;flex-direction:column;box-sizing:border-box;height:100%;min-height:0;padding:clamp(14px,2vh,22px) 0 8px}
+#why.active{display:flex}
+#why .why-columns{flex:1 1 auto;min-height:0}
+#why .why-area{min-height:0}
+#why .why-items{min-height:0}
+#why .why-item{min-height:0}
+.shell.experience-expanded main{flex:0 0 auto;height:auto;min-height:0}
+.shell.experience-expanded #experience{height:auto;min-height:calc(100dvh - var(--header-height) - var(--footer-height))}
+.shell.experience-expanded #experience .experience-full{padding-bottom:20px}
+@media(max-height:800px) and (min-width:761px){
+ .page{padding-top:10px;padding-bottom:8px}
+ #why{padding-top:8px;padding-bottom:5px}
+ 
+ #why .why-area{padding:12px}
+ #why .why-area-head{margin-bottom:8px}
+ #why .why-items{gap:7px}
+ #why .why-item{padding:10px 12px}
+ #why .why-item h4{font-size:14px;margin-bottom:4px}
+ #why .why-item .why-lead{font-size:12px;line-height:1.38;margin-bottom:5px}
+ #why .why-item p:last-child{font-size:12px;line-height:1.42}
+ #experience .experience-card{min-height:0;padding:16px}
+ #experience .experience-card-top{margin-bottom:16px}
+ #experience .experience-summary{margin:10px 0 14px;font-size:12px}
+}
+@media(max-height:680px) and (min-width:761px){
+ #why .why-area{padding:9px}
+ #why .why-area-head{margin-bottom:6px}
+ #why .why-items{gap:5px}
+ #why .why-item{padding:8px 10px}
+ #why .why-item h4{font-size:13px}
+ #why .why-item .why-lead{font-size:11.5px;line-height:1.32;margin-bottom:4px}
+ #why .why-item p:last-child{font-size:11.5px;line-height:1.32}
+}
+@media(max-width:1100px) and (min-width:761px){
+}
+@media(max-width:900px){
+ .topbar{gap:12px}
+ .nav button,.nav a{padding:9px 8px;font-size:10px}
+}
+@media(max-width:900px){
+ main{height:auto;min-height:0;flex:1 0 auto}
+ .page{height:auto;min-height:calc(100dvh - var(--header-height) - var(--footer-height))}
+ #why{height:auto;min-height:0}
+ #why .why-columns{grid-template-columns:minmax(0,1fr);flex:0 0 auto;gap:14px}
+ #why .why-area{height:auto;min-height:0}
+ #why .why-items{grid-template-rows:none;min-height:0}
+}
+@media(max-width:760px){
+ :root{--header-height:65px;--footer-height:38px}
+ .topbar{height:var(--header-height)!important;padding:0 16px}
+ .nav{display:none;position:absolute;top:calc(var(--header-height) - 1px);left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px 16px;grid-template-columns:repeat(3,minmax(0,1fr));box-shadow:var(--shadow)}
+ .nav.open{display:grid}
+ .nav button,.nav a{justify-content:center;text-align:center;font-size:10px;padding:10px 5px}
+ main{display:block;min-height:0;margin-top:var(--header-height);padding:0 clamp(16px,4vw,28px)}
+ .page{min-height:0;height:auto;padding:32px 0 26px}
+ .page.active{display:block}
+ .footer{padding:8px clamp(16px,4vw,28px);font-size:9.5px}
+ #home{min-height:0;padding-top:32px}
+ #home .hero{height:auto;grid-template-columns:1fr;gap:24px}
+ #home .visual{height:auto;min-height:clamp(250px,55vw,360px)}
+ 
+ 
+ #skills{height:auto;min-height:0;padding:32px 0 24px}
+ #skills .skills-dashboard{display:flex;flex-direction:column;gap:22px}
+ #why{height:auto;min-height:0;padding:32px 0 24px}
+ #why .why-columns{grid-template-columns:minmax(0,1fr);flex:0 0 auto}
+ #why .why-area{height:auto;min-height:0}
+ #why .why-items{grid-template-rows:none;min-height:0}
+ #experience .experience-timeline{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.page{animation:none!important}}
+
+
+/* Unified section heading system — Why CERN, About, Experience and Skills */
+@media (min-width:761px){
+ #why,#about,#experience,#skills{padding-top:clamp(24px,3vh,30px)!important}
+}
+.section-head{
+ display:block;min-width:0;margin:0 0 clamp(18px,2.2vh,26px)!important;
+ text-align:left
+}
+.section-head>div{width:100%;min-width:0}
+.section-head h2{
+ margin:0!important;color:var(--navy);font-family:inherit;
+ font-size:clamp(32px,4.4vw,58px)!important;font-weight:800!important;
+ line-height:1.06!important;letter-spacing:-.05em!important;
+ text-align:left!important;overflow-wrap:anywhere
+}
+.section-head p,.section-head p.about-tagline{
+ max-width:none;width:100%;margin:9px 0 0!important;color:var(--muted);
+ font-family:inherit;font-size:clamp(13px,1vw,15px)!important;
+ font-weight:400!important;line-height:1.6!important;
+ letter-spacing:0!important;text-align:left!important
+}
+@media(max-width:760px){
+ #why,#about,#experience,#skills{padding-top:32px!important}
+ .section-head{margin-bottom:20px!important}
+ .section-head h2{font-size:clamp(29px,7.4vw,36px)!important;line-height:1.08!important;letter-spacing:-.045em!important}
+ .section-head p,.section-head p.about-tagline{font-size:13px!important;line-height:1.55!important;margin-top:8px!important}
+}
+
+
+
+/* Why CERN — compact content-led card sizing */
+#why .why-columns{flex:0 0 auto;min-height:0}
+#why .why-area{height:auto;min-height:0}
+#why .why-items{grid-template-rows:repeat(3,auto);align-content:start;flex:0 0 auto;min-height:0}
+
+
+/* Experience layout fix — let this page grow before the footer */
+@media(min-width:761px){
+ main:has(#experience.active){
+  height:auto;
+  min-height:calc(100dvh - var(--header-height) - var(--footer-height));
+  grid-template-rows:auto;
+ }
+ #experience.active{
+  height:auto;
+  min-height:calc(100dvh - var(--header-height) - var(--footer-height));
+  padding-bottom:28px;
+ }
+ #experience .experience-more{margin-bottom:18px}
+}
+@media(max-width:760px){
+ #experience.active{height:auto;min-height:0;padding-bottom:24px}
+ #experience .experience-more{margin-bottom:8px}
+}
+
+</style>
+
+<style id="why-editorial-redesign">
+/* Why CERN — editorial composition, scoped to this section */
+#why{
+ height:auto;min-height:calc(100dvh - var(--header-height) - var(--footer-height));
+ padding:clamp(18px,3vh,34px) 0 clamp(24px,4vh,42px);
+ display:none;flex-direction:column;box-sizing:border-box;
+}
+#why.active{display:flex}
+#why .why-editorial-head{margin-bottom:clamp(20px,3vh,34px)}
+#why .why-editorial-head p{font-size:clamp(15px,1.25vw,18px);font-style:italic;color:var(--petrol);font-weight:600}
+#why .why-editorial-columns{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:clamp(32px,7vw,100px);width:min(100%,1040px);margin:0 auto;
+}
+#why .why-editorial-side{min-width:0}
+#why .why-editorial-side-head{padding-bottom:15px;border-bottom:1px solid var(--line);margin-bottom:5px}
+#why .why-kicker{display:block;font-size:10px;letter-spacing:.19em;font-weight:800;color:var(--petrol);margin-bottom:10px}
+#why .why-editorial-side--science .why-kicker{color:#159db2}
+#why .why-editorial-side h3{font-size:clamp(20px,2vw,27px);line-height:1.2;letter-spacing:-.035em;color:var(--navy);font-weight:800;margin:0}
+#why .why-editorial-list{list-style:none;padding:0;margin:0}
+#why .why-editorial-list li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:clamp(12px,1.5vh,18px) 0;border-bottom:1px solid rgba(210,220,227,.72)}
+#why .why-editorial-list li:last-child{border-bottom:0}
+#why .why-index{font-size:11px;letter-spacing:.08em;font-weight:800;color:var(--petrol);padding-top:3px}
+#why .why-editorial-side--science .why-index{color:#159db2}
+#why .why-editorial-list h4{font-size:clamp(14px,1.12vw,16px);line-height:1.35;color:var(--navy);font-weight:800;margin:0 0 4px}
+#why .why-editorial-list p{font-size:clamp(12.5px,.98vw,14px);line-height:1.55;color:#5a6f80;margin:0;max-width:39em}
+#why .why-convergence{width:min(100%,1000px);margin:clamp(6px,1.5vh,16px) auto 0;position:relative}
+#why .why-convergence-svg{display:block;width:100%;height:auto;max-height:160px;overflow:visible}
+#why .why-convergence .why-data-network,#why .why-convergence .why-particle-paths{stroke-dasharray:1;stroke-dashoffset:0}
+#why.why-animated .why-convergence-svg{animation:whyConvergeIn 1.1s ease-out both}
+#why .why-conclusion{text-align:center;margin:clamp(0px,1vh,10px) auto 0}
+#why .why-conclusion h3{font-size:clamp(25px,3vw,38px);line-height:1.1;letter-spacing:-.045em;color:var(--navy);font-weight:850;margin:0 0 8px}
+#why .why-conclusion p{font-size:clamp(13px,1.1vw,16px);line-height:1.5;color:var(--petrol);font-weight:600;margin:0}
+@keyframes whyConvergeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){
+ #why{padding-top:24px}
+ #why .why-editorial-columns{gap:28px}
+ #why .why-convergence{margin-top:16px}
+ #why .why-convergence-svg{max-height:130px}
+}
+@media(max-width:760px){
+ #why{height:auto;min-height:calc(100dvh - var(--header-height));padding:58px 0 34px}
+ #why .why-editorial-head{margin-bottom:24px}
+ #why .why-editorial-columns{grid-template-columns:minmax(0,1fr);gap:26px}
+ #why .why-editorial-side h3{font-size:22px}
+ #why .why-editorial-list li{padding:13px 0}
+ #why .why-editorial-list p{font-size:13.5px;line-height:1.55}
+ #why .why-convergence{margin-top:10px}
+ #why .why-convergence-svg{max-height:100px}
+ #why .why-conclusion{margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ #why.why-animated .why-convergence-svg{animation:none!important;opacity:1!important;transform:none!important}
+}
+</style>
+
+<style id="why-editorial-flow-fix">
+@media(min-width:761px){
+ main:has(#why.active){height:auto;min-height:calc(100dvh - var(--header-height) - var(--footer-height));grid-template-rows:auto}
+ #why.active{height:auto;min-height:calc(100dvh - var(--header-height) - var(--footer-height));padding-bottom:clamp(28px,4vh,44px)}
+}
+</style>
+<style id="personal-brand-lockup">
+/* Persistent two-line identity lockup in the shared navigation */
+.topbar .brand{
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+ gap:4px;flex:0 0 auto;min-width:max-content;text-decoration:none;
+ font-size:inherit;line-height:1.05;letter-spacing:normal;
+}
+.topbar .brand-title{
+ display:block;font-size:14px;font-weight:850;letter-spacing:.12em;
+ line-height:1.1;color:var(--navy);white-space:nowrap;
+}
+.topbar .brand-title span{color:var(--petrol)}
+.topbar .brand-author{
+ display:block;font-size:9px;font-weight:650;letter-spacing:.19em;
+ line-height:1.1;color:var(--muted);white-space:nowrap;
+}
+@media(max-width:640px){
+ .topbar .brand{gap:4px}
+ .topbar .brand-title{font-size:12px}
+ .topbar .brand-author{font-size:8px;letter-spacing:.17em}
+ .topbar{gap:12px}
+}
+@media(max-width:360px){
+ .topbar{padding-left:14px;padding-right:14px}
+ .topbar .brand-title{font-size:11px}
+ .topbar .brand-author{font-size:7.5px}
+}
+</style>
+
+<style id="homepage-editorial-refinement">
+/* Homepage-only refinement */
+@media(min-width:761px){
+ .page#home{padding:clamp(20px,3vh,34px) 0 clamp(16px,2.5vh,26px)}
+ .page#home .home-hero{
+  grid-template-columns:minmax(0,.94fr) minmax(390px,1.06fr);
+  gap:clamp(34px,5vw,76px);align-items:center;min-height:0;
+ }
+ .page#home .home-copy{max-width:570px;padding-left:clamp(0px,1vw,14px)}
+ .page#home .eyebrow{font-size:10px;line-height:1.6;letter-spacing:.15em;font-weight:750;text-transform:none;color:var(--muted);max-width:440px}
+ .page#home .hero h1{font-size:clamp(68px,8vw,112px);line-height:.9;letter-spacing:-.078em;margin:18px 0 20px}
+ .page#home .home-intro{font-size:clamp(19px,1.7vw,23px);line-height:1.4;color:#40586d;margin:0 0 8px}
+ .page#home .home-manifesto{font-size:clamp(23px,2.25vw,32px);line-height:1.2;letter-spacing:-.035em;font-weight:650;color:var(--navy);max-width:520px;margin:0}
+ .page#home .home-manifesto span{color:var(--petrol);font-weight:600}
+ .page#home .home-actions{gap:12px;margin-top:clamp(24px,3.4vh,38px)}
+ .page#home .home-actions .btn{padding:13px 19px}
+ .page#home .home-actions .contact-btn{background:transparent;color:var(--petrol);border-color:rgba(23,107,120,.35);box-shadow:none}
+ .page#home .home-actions .contact-btn:hover{background:var(--mist);color:var(--navy);border-color:var(--petrol)}
+ .page#home .home-reference{display:block;margin:clamp(18px,2.5vh,26px) 0 0;font-size:9px;letter-spacing:.08em;color:#8a9aa7}
+ .page#home .home-visual{height:min(72vh,620px);min-height:420px;max-height:620px;aspect-ratio:1/1;justify-self:stretch;background:linear-gradient(145deg,#edf4f6 0%,#dcebef 100%);border-radius:50%;overflow:hidden}
+ .page#home .home-visual:before{width:78%;height:auto;aspect-ratio:1;border-color:rgba(23,107,120,.2)}
+ .page#home .home-visual:after{width:58%;height:auto;aspect-ratio:1;border-color:rgba(23,107,120,.22)}
+ .page#home .home-visual .orbit{width:92%;height:auto;aspect-ratio:2.76;border-color:rgba(23,107,120,.48)}
+ .page#home .home-visual .orbit.two{width:82%;height:auto;aspect-ratio:2.2}
+ .page#home .home-visual .core{width:clamp(104px,10vw,132px);height:auto;aspect-ratio:1;font-size:11px}
+ .page#home .home-visual .visual-label{bottom:9%;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.13em}
+}
+@media(min-width:761px) and (max-height:760px){
+ .page#home .home-visual{height:min(64vh,500px);min-height:340px}
+ .page#home .hero h1{font-size:clamp(60px,7vw,88px);margin:12px 0 14px}
+ .page#home .home-manifesto{font-size:clamp(21px,2vw,27px)}
+ .page#home .home-actions{margin-top:20px}
+ .page#home .home-reference{margin-top:14px}
+}
+@media(max-width:760px){
+ .page#home{height:auto;min-height:calc(100dvh - var(--header-height) - var(--footer-height));padding:42px 0 30px}
+ .page#home .home-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;min-height:0}
+ .page#home .home-copy{max-width:600px}
+ .page#home .eyebrow{font-size:9px;letter-spacing:.12em;line-height:1.6;color:var(--muted);font-weight:750;text-transform:none}
+ .page#home .hero h1{font-size:clamp(62px,13vw,82px);margin:14px 0 16px;line-height:.92}
+ .page#home .home-intro{font-size:19px;color:#40586d;margin:0 0 7px}
+ .page#home .home-manifesto{font-size:clamp(23px,6vw,30px);line-height:1.2;letter-spacing:-.035em;color:var(--navy);font-weight:650;margin:0;max-width:520px}
+ .page#home .home-manifesto span{color:var(--petrol);font-weight:600}
+ .page#home .home-actions{margin-top:22px;gap:10px}
+ .page#home .home-actions .btn{padding:12px 15px}
+ .page#home .home-actions .contact-btn{background:transparent;color:var(--petrol);border-color:rgba(23,107,120,.35);box-shadow:none}
+ .page#home .home-reference{display:block;margin:13px 0 0;font-size:8.5px;letter-spacing:.06em;color:#8a9aa7}
+ .page#home .home-visual{width:min(100%,480px);height:auto;min-height:0;aspect-ratio:1/1;justify-self:center;border-radius:50%;background:linear-gradient(145deg,#edf4f6 0%,#dcebef 100%)}
+ .page#home .home-visual:before{width:78%;height:auto;aspect-ratio:1}
+ .page#home .home-visual:after{width:58%;height:auto;aspect-ratio:1}
+ .page#home .home-visual .orbit{width:92%;height:auto;aspect-ratio:2.76}
+ .page#home .home-visual .orbit.two{width:82%;height:auto;aspect-ratio:2.2}
+ .page#home .home-visual .core{width:26%;height:auto;aspect-ratio:1;font-size:10px}
+ .page#home .home-visual .visual-label{bottom:8%;left:0;right:0;text-align:center;font-size:8px;letter-spacing:.09em}
+}
+@media(max-width:420px){
+ .page#home{padding-top:32px}
+ .page#home .home-hero{gap:22px}
+ .page#home .hero h1{font-size:clamp(58px,14vw,70px)}
+ .page#home .home-manifesto{font-size:24px}
+ .page#home .home-visual{width:min(100%,360px)}
+}
+</style>
+
+<style id="homepage-tablet-balance">
+@media(min-width:761px) and (max-width:900px){
+ main:has(#home.active){height:auto;min-height:calc(100dvh - var(--header-height) - var(--footer-height));grid-template-rows:auto}
+ .page#home.active{height:auto;min-height:calc(100dvh - var(--header-height) - var(--footer-height));padding:34px 0 32px}
+ .page#home .home-hero{height:auto;grid-template-columns:minmax(0,1fr);gap:26px}
+ .page#home .home-copy{max-width:640px}
+ .page#home .home-visual{width:min(100%,480px);height:auto;min-height:0;aspect-ratio:1/1;justify-self:center}
+ .page#home .home-visual .visual-label{font-size:8px;letter-spacing:.1em}
+}
+@media(max-width:760px){
+ .page#home .home-visual .visual-label{font-size:7px;letter-spacing:.07em;bottom:9%}
+}
+</style>
+<style id="skills-education-content">
+/* Education is added alongside the existing skills map, using its visual language */
+#skills .skills-profile{align-self:center;display:flex;flex-direction:column;gap:clamp(14px,1.8vh,22px);width:100%;max-width:390px;min-width:0}
+#skills .skills-profile .skills-statement{align-self:stretch;max-width:none}
+#skills .skills-education{min-width:0;padding:0 2px}
+#skills .skills-education h3{margin:0 0 10px;color:var(--navy);font-size:clamp(17px,1.35vw,20px);font-weight:800;letter-spacing:-.015em}
+#skills .education-list{list-style:none;margin:0;padding:0}
+#skills .education-list li{display:flex;flex-direction:column;gap:2px;padding:9px 0;border-top:1px solid var(--line);font-size:clamp(11px,.9vw,13px);line-height:1.45;color:#526b7d}
+#skills .education-list .education-date{font-size:10px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--petrol)}
+#skills .education-list strong{font-size:clamp(12px,.98vw,14px);font-weight:800;color:var(--navy)}
+@media(max-width:760px){
+ #skills .skills-profile{max-width:none;gap:20px}
+ #skills .skills-education{padding:0 2px}
+ #skills .skills-education h3{font-size:19px}
+ #skills .education-list li{padding:11px 0;font-size:13px}
+ #skills .education-list strong{font-size:14px}
+}
+</style>
+<style id="skills-right-column-spacing">
+/* Spacious Skills profile column; paragraph typography adjusted only as needed */
+@media (min-width:1000px){
+ #skills .skills-dashboard{
+  grid-template-columns:minmax(0,1.55fr) minmax(245px,1fr);
+ }
+ #skills .skills-profile{max-width:460px}
+}
+@media (min-width:761px){
+ #skills .skills-profile{
+  gap:clamp(18px,2.3vh,24px);
+ }
+ #skills .skills-profile .skills-statement{
+  padding:clamp(20px,1.9vw,25px) clamp(21px,2vw,27px);
+  font-size:clamp(13px,.98vw,14px);
+  line-height:1.58;
+ }
+ #skills .skills-education h3{margin-bottom:12px}
+ #skills .education-list li{padding:10px 0;line-height:1.45}
+}
+@media (max-width:760px){
+ #skills .skills-profile{gap:20px}
+ #skills .skills-profile .skills-statement{
+  padding:18px 18px 18px 20px;
+  font-size:15px;
+  line-height:1.65;
+ }
+ #skills .skills-education h3{margin-bottom:10px}
+ #skills .education-list li{padding:11px 0;line-height:1.45}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <a class="brand" href="#home" data-page="home" aria-label="HELLO, CERN! — Stefania Gallo — Home"><span class="brand-title">HELLO<span>, CERN!</span></span><span class="brand-author">STEFANIA GALLO</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu ☰</button>
+  <nav class="nav" id="mainNav" aria-label="Main navigation">
+    <button data-page="home" aria-current="page">HOME</button>
+    <button data-page="why">WHY CERN</button>
+    <button data-page="about">ABOUT ME</button>
+    <button data-page="experience">EXPERIENCE</button>
+    <button data-page="skills">SKILLS</button>
+    <a class="contact-nav" href="mailto:gallostefania9@gmail.com?subject=Hello%20Stefania%20%E2%80%94%20CERN%20Business%20Analyst%20Opportunity">CONTACT</a>
+  </nav>
+</header>
+<main>
+<section class="page active" id="home" aria-labelledby="home-title">
+ <div class="hero home-hero">
+  <div class="home-copy">
+   <div class="eyebrow">Business Analysis · Enterprise Systems · Data Transformation</div>
+   <h1 id="home-title">Hello,<br><em>CERN!</em></h1>
+   <p class="home-intro">I'm Stefania Gallo.</p>
+   <p class="home-manifesto">I might be the right person to <span>connect the dots.</span></p>
+   <div class="actions home-actions">
+    <button class="btn" data-go="why">Explore my profile ↗</button>
+    <a class="btn contact-btn" href="mailto:gallostefania9@gmail.com?subject=Hello%20Stefania%20%E2%80%94%20CERN%20Business%20Analyst%20Opportunity">Contact Me ↗</a>
+   </div>
+   <p class="smallnote home-reference">Application reference · FAP-BC-PM-2026-183-GRAP</p>
+  </div>
+  <div class="visual home-visual" role="img" aria-label="Abstract orbital illustration representing connections between business, data and technology">
+   <div class="orbit"></div><div class="orbit two"></div><div class="core">DATA<br>· BI ·<br>ANALYST</div>
+   <i class="node n1"></i><i class="node n2"></i><i class="node n3"></i><i class="node n4"></i>
+   <div class="visual-label">Business · Data · Technology</div>
+  </div>
+ </div>
+</section>
+<section class="page" id="about" aria-labelledby="about-title">
+ <div class="section-head about-top">
+  <div class="about-title-block">
+   <h2 id="about-title">About me.</h2>
+   <p class="about-tagline">Analytical by nature. Curious by choice.</p>
+  </div>
+ </div>
+ <div class="about-grid">
+  <article class="about-panel professional-panel">
+   <div class="about-visual professional-visual" role="img" aria-label="Abstract network of interconnected data points and information flows">
+    <svg viewBox="0 0 640 300" aria-hidden="true" focusable="false">
+     <defs>
+      <linearGradient id="dataLine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#65C7D0" stop-opacity=".2"/><stop offset=".55" stop-color="#65C7D0"/><stop offset="1" stop-color="#176B78" stop-opacity=".35"/></linearGradient>
+      <radialGradient id="dataGlow"><stop stop-color="#65C7D0" stop-opacity=".28"/><stop offset="1" stop-color="#65C7D0" stop-opacity="0"/></radialGradient>
+     </defs>
+     <circle cx="320" cy="150" r="128" fill="url(#dataGlow)"/>
+     <g fill="none" stroke="url(#dataLine)" stroke-width="1.25">
+      <path d="M65 220 150 150 230 188 320 105 405 150 490 75 575 125"/>
+      <path d="M95 65 150 150 205 70 320 105 370 235 405 150 535 220"/>
+      <path d="M65 220 205 70 320 205 490 75 535 220 575 125"/>
+      <path d="M150 150 320 205 405 150 575 125"/>
+      <path d="M230 188 320 105 370 235 535 220"/>
+     </g>
+     <g fill="#142D4E" stroke="#65C7D0" stroke-width="2">
+      <circle cx="65" cy="220" r="5"/><circle cx="95" cy="65" r="4"/><circle cx="150" cy="150" r="7"/>
+      <circle cx="205" cy="70" r="5"/><circle cx="230" cy="188" r="5"/><circle cx="320" cy="105" r="8"/>
+      <circle cx="320" cy="205" r="5"/><circle cx="370" cy="235" r="4"/><circle cx="405" cy="150" r="7"/>
+      <circle cx="490" cy="75" r="5"/><circle cx="535" cy="220" r="6"/><circle cx="575" cy="125" r="5"/>
+     </g>
+     <g fill="#65C7D0" opacity=".7"><circle cx="150" cy="150" r="2"/><circle cx="320" cy="105" r="2.5"/><circle cx="405" cy="150" r="2"/></g>
+     <g stroke="#176B78" stroke-opacity=".35" stroke-dasharray="3 7"><path d="M40 265H600M40 35H600M320 25V275"/></g>
+    </svg>
+    <span class="visual-caption">SYSTEMS · CONNECTIONS · INSIGHT</span>
+   </div>
+   <div class="about-copy">
+    <div class="about-label">01 <span>/</span> PROFESSIONAL</div>
+    <h3>Business, data &amp; problem-solving</h3>
+    <p>I’m a Business &amp; Data Analyst with over 10 years of professional experience across different business environments.</p>
+    <p>I enjoy understanding how organisations work, exploring the connections between data, processes and people, and turning complex questions into practical solutions.</p>
+    <div class="about-keywords" aria-label="Professional themes"><span>Business</span><i>·</i><span>Data</span><i>·</i><span>Technology</span></div>
+   </div>
+  </article>
+  <article class="about-panel personal-panel">
+   <div class="about-visual cosmos-visual" role="img" aria-label="Abstract deep-space scene with a luminous spiral galaxy and stars">
+    <svg viewBox="0 0 640 300" aria-hidden="true" focusable="false">
+     <defs>
+      <linearGradient id="spaceBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#09182D"/><stop offset=".58" stop-color="#142D4E"/><stop offset="1" stop-color="#176B78"/></linearGradient>
+      <radialGradient id="galaxyCore"><stop stop-color="#F4FBFF" stop-opacity=".95"/><stop offset=".16" stop-color="#A9E9EE" stop-opacity=".8"/><stop offset=".48" stop-color="#65C7D0" stop-opacity=".28"/><stop offset="1" stop-color="#65C7D0" stop-opacity="0"/></radialGradient>
+      <filter id="softBlur"><feGaussianBlur stdDeviation="12"/></filter>
+     </defs>
+     <rect width="640" height="300" fill="url(#spaceBg)"/>
+     <ellipse cx="365" cy="145" rx="190" ry="80" transform="rotate(-23 365 145)" fill="#65C7D0" opacity=".16" filter="url(#softBlur)"/>
+     <g fill="none" stroke-linecap="round">
+      <path d="M210 175C260 50 465 53 510 143S410 263 305 217 245 114 340 91 478 120 447 180 333 229 290 175 336 105 390 126" stroke="#A8E8EE" stroke-opacity=".48" stroke-width="2"/>
+      <path d="M230 192C285 70 463 78 486 148S394 235 315 204 270 132 340 112 448 129 423 174" stroke="#65C7D0" stroke-opacity=".34" stroke-width="7"/>
+      <path d="M260 160C300 94 411 88 445 139S389 205 330 185 313 135 360 130" stroke="#FFFFFF" stroke-opacity=".24" stroke-width="1.2"/>
+     </g>
+     <ellipse cx="365" cy="145" rx="88" ry="70" fill="url(#galaxyCore)"/>
+     <g fill="#fff">
+      <circle cx="75" cy="52" r="1.8"/><circle cx="130" cy="225" r="1.2"/><circle cx="190" cy="90" r="1.4"/>
+      <circle cx="250" cy="260" r="1.3"/><circle cx="535" cy="58" r="1.8"/><circle cx="580" cy="205" r="1.3"/>
+      <circle cx="600" cy="105" r="1.1"/><circle cx="455" cy="265" r="1.5"/><circle cx="45" cy="160" r="1.1"/>
+      <circle cx="155" cy="275" r="1.5"/><circle cx="555" cy="250" r="1.1"/><circle cx="300" cy="38" r="1.1"/>
+     </g>
+     <g stroke="#A8E8EE" stroke-opacity=".75" stroke-width="1"><path d="M535 88v12m-6-6h12M105 125v9m-4.5-4.5h9"/></g>
+     <circle cx="365" cy="145" r="3" fill="#fff"/>
+    </svg>
+    <span class="visual-caption">PHYSICS · SPACE · DISCOVERY</span>
+   </div>
+   <div class="about-copy">
+    <div class="about-label">02 <span>/</span> PERSONAL</div>
+    <h3>A curiosity for the universe</h3>
+    <p>My interest in physics has been with me for years, leading me to return to university in 2025, where I am currently pursuing a Bachelor’s Degree in Astrophysics.</p>
+    <p>For me, studying astrophysics is a way to keep questioning, learning and exploring the fundamental principles behind the world we live in.</p>
+    <div class="about-keywords" aria-label="Personal interests"><span>Physics</span><i>·</i><span>Curiosity</span><i>·</i><span>Discovery</span></div>
+   </div>
+  </article>
+ </div>
+</section>
+<section class="page" id="experience" aria-labelledby="experience-title">
+ <div class="section-head experience-heading">
+  <div>
+   <h2 id="experience-title">The journey so far.</h2>
+   <p>From business intelligence to enterprise data transformation.</p>
+  </div>
+ </div>
+ <div class="experience-switcher" id="experienceSwitcher">
+  <div class="experience-overview" id="experienceOverview">
+   <div class="experience-timeline" aria-label="Professional journey: Markets, People, Systems">
+    <article class="experience-card experience-card--01">
+     <div class="experience-card-top"><span class="experience-number">01</span><span class="experience-period">2015–2020</span></div>
+     <div class="experience-visual market-visual" role="img" aria-label="Minimal bar chart and rising market trend">
+      <svg viewBox="0 0 360 150" aria-hidden="true" focusable="false">
+ <g fill="none" stroke="#8bb7c0" stroke-width="1"><path d="M18 126H342M18 18V126"/><path d="M18 94H342M18 62H342M18 30H342" stroke-dasharray="2 6" opacity=".55"/></g>
+ <g fill="#176B78" opacity=".8"><rect x="48" y="78" width="24" height="48" rx="2"/><rect x="92" y="57" width="24" height="69" rx="2"/><rect x="136" y="68" width="24" height="58" rx="2"/><rect x="180" y="35" width="24" height="91" rx="2"/><rect x="224" y="48" width="24" height="78" rx="2"/></g>
+ <path d="M38 91 82 75 126 82 170 47 214 56 258 27 314 39" fill="none" stroke="#65C7D0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+ <g fill="#142D4E" stroke="#65C7D0" stroke-width="2"><circle cx="82" cy="75" r="4"/><circle cx="170" cy="47" r="4"/><circle cx="258" cy="27" r="4"/></g>
+ <path d="M274 18h42v28" fill="none" stroke="#176B78" stroke-width="1" stroke-dasharray="3 4"/>
+</svg><span>MARKETS</span>
+     </div>
+     <p class="experience-company">CARREFOUR</p>
+     <h3 class="experience-role">Pricing Specialist &amp; Market Analyst</h3>
+     <p class="experience-headline">Understanding markets.</p>
+     <p class="experience-summary">Pricing analysis, market intelligence and process automation to support commercial decision-making.</p>
+     <div class="experience-skills" aria-label="Key areas"><span>Pricing Analysis</span><span>Market Intelligence</span><span>Process Automation</span></div>
+     <p class="experience-tools"><span>TOOLS</span> Excel · VBA</p>
+    </article>
+    <article class="experience-card experience-card--02">
+     <div class="experience-card-top"><span class="experience-number">02</span><span class="experience-period">2020–2021</span></div>
+     <div class="experience-visual people-visual" role="img" aria-label="Connected network of people and organisational data">
+      <svg viewBox="0 0 360 150" aria-hidden="true" focusable="false">
+ <g fill="none" stroke="#65C7D0" stroke-width="1.2" opacity=".75"><path d="M180 72 92 32 55 91 135 124 180 72 266 31 310 88 225 125 180 72"/><path d="M92 32 266 31M55 91 310 88M135 124 225 125"/></g>
+ <g fill="#176B78" stroke="#eaf5f6" stroke-width="2"><circle cx="180" cy="72" r="18"/><circle cx="92" cy="32" r="10"/><circle cx="55" cy="91" r="8"/><circle cx="135" cy="124" r="9"/><circle cx="266" cy="31" r="10"/><circle cx="310" cy="88" r="8"/><circle cx="225" cy="125" r="9"/></g>
+ <circle cx="180" cy="72" r="6" fill="#a8e8ee"/>
+ <g fill="none" stroke="#176B78" stroke-width="1" opacity=".45"><circle cx="180" cy="72" r="39" stroke-dasharray="3 5"/><circle cx="180" cy="72" r="62" stroke-dasharray="2 7"/></g>
+</svg><span>PEOPLE</span>
+     </div>
+     <p class="experience-company">LOGOTEL</p>
+     <h3 class="experience-role">Data Analyst</h3>
+     <p class="experience-headline">Understanding people through data.</p>
+     <p class="experience-summary">Turning employee and digital workplace data into insights on engagement, communication and platform adoption.</p>
+     <div class="experience-skills" aria-label="Key areas"><span>Workforce Analytics</span><span>Employee Engagement</span><span>Digital Workplace</span></div>
+     <p class="experience-tools"><span>TOOLS</span> Tableau · Adobe Analytics</p>
+    </article>
+    <article class="experience-card experience-card--03">
+     <div class="experience-card-top"><span class="experience-number">03</span><span class="experience-period">2021–Present</span></div>
+     <span class="experience-current">CURRENT ROLE</span>
+     <div class="experience-visual systems-visual" role="img" aria-label="Interconnected enterprise systems and data architecture">
+      <svg viewBox="0 0 360 150" aria-hidden="true" focusable="false">
+ <g fill="none" stroke="#65C7D0" stroke-width="1.3" stroke-linecap="round"><path d="M30 75H88L122 39H178L212 75H270L308 42"/><path d="M88 75 122 111H178L212 75 250 111H308"/><path d="M178 39V111"/><path d="M30 75 60 42M270 75 308 108"/></g>
+ <g fill="#142D4E" stroke="#65C7D0" stroke-width="2"><rect x="16" y="61" width="28" height="28" rx="5"/><rect x="74" y="61" width="28" height="28" rx="5"/><rect x="108" y="25" width="28" height="28" rx="5"/><rect x="164" y="25" width="28" height="28" rx="5"/><rect x="164" y="97" width="28" height="28" rx="5"/><rect x="198" y="61" width="28" height="28" rx="5"/><rect x="256" y="61" width="28" height="28" rx="5"/><rect x="294" y="28" width="28" height="28" rx="5"/><rect x="294" y="94" width="28" height="28" rx="5"/></g>
+ <g fill="#a8e8ee"><circle cx="30" cy="75" r="3"/><circle cx="88" cy="75" r="3"/><circle cx="122" cy="39" r="3"/><circle cx="178" cy="39" r="3"/><circle cx="178" cy="111" r="3"/><circle cx="212" cy="75" r="3"/><circle cx="270" cy="75" r="3"/></g>
+</svg><span>SYSTEMS</span>
+     </div>
+     <p class="experience-company">ACCENTURE</p>
+     <h3 class="experience-role">Business &amp; Data Analyst Consultant</h3>
+     <p class="experience-headline">Connecting business and technology.</p>
+     <p class="experience-summary">Connecting business needs with data-driven solutions, from enterprise data transformation to BI development and project delivery.</p>
+     <div class="experience-skills" aria-label="Key areas"><span>Business Analysis</span><span>Enterprise Data</span><span>BI &amp; Project Delivery</span></div>
+     <p class="experience-tools"><span>TOOLS</span> SAP · Databricks · Power BI · Qlik Sense · Tableau</p>
+    </article>
+   </div>
+  </div>
+  <div class="experience-more">
+   <button class="btn secondary experience-toggle" id="experienceToggle" type="button" aria-expanded="false" aria-controls="experienceFull">Explore responsibilities &amp; projects</button>
+  </div>
+  <div class="experience-full" id="experienceFull" aria-hidden="true">
+   <div class="timeline">
+    <details class="job" open>
+     <summary><span class="date">2021 — Present</span><span><span class="jobtitle">Business &amp; Data Analyst Consultant</span><br><span class="company">Accenture · Business Intelligence &amp; Data Transformation</span></span></summary>
+     <div class="jobbody">
+      <div class="responsibility-group"><h4>Business Analysis &amp; Requirements</h4><ul><li>Engage with stakeholders to gather business requirements and clarify analytical and functional needs.</li><li>Translate requirements into functional specifications and support alignment between business and technical teams.</li></ul></div>
+      <div class="responsibility-group"><h4>Data &amp; Systems</h4><ul><li>Analyse data flows and data structures; contribute to data mapping and transformation activities.</li><li>Work on projects involving SAP ERP, SAP S/4HANA and other financial systems, contributing to data migration, data quality and validation activities.</li><li>Contribute to data modelling and the definition of reporting requirements.</li></ul></div>
+      <div class="responsibility-group"><h4>Testing, Reporting &amp; Delivery</h4><ul><li>Support testing and User Acceptance Testing (UAT), BI reporting and project coordination.</li></ul><div class="tagrow"><span class="tag">Stakeholder management</span><span class="tag">SAP S/4HANA</span><span class="tag">Data mapping</span><span class="tag">UAT</span><span class="tag">BI reporting</span></div></div>
+     </div>
+    </details>
+    <details class="job" open>
+     <summary><span class="date">2020 — 2021</span><span><span class="jobtitle">Data Analyst</span><br><span class="company">Logotel · Workforce Analytics &amp; Digital Workplace</span></span></summary>
+     <div class="jobbody">
+      <div class="responsibility-group"><h4>Workforce Analytics</h4><ul><li>Analysed workforce-related data and employee behaviour in digital workplace contexts.</li><li>Processed data and contributed to KPI monitoring and reporting.</li></ul></div>
+      <div class="responsibility-group"><h4>Employee Engagement</h4><ul><li>Supported the analysis of employee engagement and digital workplace adoption.</li></ul></div>
+      <div class="responsibility-group"><h4>Digital Workplace &amp; Reporting</h4><ul><li>Used Tableau and Adobe Analytics to explore data and communicate insights.</li></ul><div class="tagrow"><span class="tag">Workforce analytics</span><span class="tag">Employee engagement</span><span class="tag">Tableau</span><span class="tag">Adobe Analytics</span></div></div>
+     </div>
+    </details>
+    <details class="job" open>
+     <summary><span class="date">2015 — 2020</span><span><span class="jobtitle">Pricing Specialist &amp; Market Analyst</span><br><span class="company">Carrefour · Pricing &amp; Market Analysis</span></span></summary>
+     <div class="jobbody">
+      <div class="responsibility-group"><h4>Pricing &amp; Market Analysis</h4><ul><li>Performed pricing and market analysis using market information, including Nielsen data.</li><li>Supported pricing strategy and analytical activities for commercial decision-making.</li></ul></div>
+      <div class="responsibility-group"><h4>Commercial Decision Support</h4><ul><li>Worked with Pricing Managers, Category Managers and Buyers, connecting analytical outputs with commercial needs.</li></ul></div>
+      <div class="responsibility-group"><h4>Process Automation</h4><ul><li>Used Excel and VBA to process information and automate recurring tasks.</li></ul><div class="tagrow"><span class="tag">Pricing strategy</span><span class="tag">Nielsen data</span><span class="tag">Excel / VBA</span><span class="tag">Market analysis</span></div></div>
+     </div>
+    </details>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="page" id="skills" aria-labelledby="skills-title">
+ <div class="section-head">
+  <div>
+   <h2 id="skills-title">A multidisciplinary toolkit.</h2>
+   <p>Connecting data, technology and business through a structured analytical approach.</p>
+  </div>
+ </div>
+ <div class="skills-dashboard">
+  <div class="skills-map-wrap">
+   <svg class="skills-map skills-map-desktop" viewBox="0 0 800 560" role="img" aria-describedby="skills-map-desc" preserveAspectRatio="xMidYMid meet">
+    <desc id="skills-map-desc">A central Data and Technology node connected by short lines to six categories and their skills.</desc>
+    <g>
+     <path class="map-line map-line-1" d="M400 280 L400 150"/>
+     <path class="map-line map-line-2" d="M400 280 L515 225"/>
+     <path class="map-line map-line-3" d="M400 280 L515 355"/>
+     <path class="map-line map-line-4" d="M400 280 L400 410"/>
+     <path class="map-line map-line-5" d="M400 280 L285 355"/>
+     <path class="map-line map-line-6" d="M400 280 L285 225"/>
+    </g>
+    <g class="map-hub">
+     <circle cx="400" cy="280" r="67"/>
+     <circle class="hub-ring" cx="400" cy="280" r="75"/>
+     <text x="400" y="276" text-anchor="middle" class="hub-title">DATA &amp;</text>
+     <text x="400" y="297" text-anchor="middle" class="hub-title">TECHNOLOGY</text>
+    </g>
+    <g class="map-branch map-branch-1">
+     <circle cx="400" cy="150" r="4.5"/>
+     <text x="400" y="31" text-anchor="middle" class="map-category">Data Engineering &amp; Processing</text>
+     <line class="branch-rule" x1="235" y1="43" x2="565" y2="43"/>
+     <text x="400" y="68" text-anchor="middle" class="map-skills skill-text">ETL Workflows · Data Pipelines · Data Modelling</text>
+     <text x="400" y="86" text-anchor="middle" class="map-skills skill-text">Data Transformation · Data Quality · Data Profiling</text>
+    </g>
+    <g class="map-branch map-branch-2">
+     <circle cx="515" cy="225" r="4.5"/>
+     <text x="650" y="150" text-anchor="middle" class="map-category">Data Governance &amp; Analytics</text>
+     <line class="branch-rule" x1="540" y1="163" x2="760" y2="163"/>
+     <text x="650" y="188" text-anchor="middle" class="map-skills skill-text">Data Lineage · Data Verification</text>
+     <text x="650" y="206" text-anchor="middle" class="map-skills skill-text">Data Monitoring · Data Consistency</text>
+     <text x="650" y="224" text-anchor="middle" class="map-skills skill-text">Data Completeness · Data Governance</text>
+    </g>
+    <g class="map-branch map-branch-3">
+     <circle cx="515" cy="355" r="4.5"/>
+     <text x="650" y="363" text-anchor="middle" class="map-category">Programming Languages</text>
+     <line class="branch-rule" x1="540" y1="375" x2="760" y2="375"/>
+     <text x="650" y="400" text-anchor="middle" class="map-skills skill-text">SQL · Python · C++</text>
+    </g>
+    <g class="map-branch map-branch-4">
+     <circle cx="400" cy="410" r="4.5"/>
+     <text x="400" y="478" text-anchor="middle" class="map-category">Data Visualisation</text>
+     <line class="branch-rule" x1="265" y1="490" x2="535" y2="490"/>
+     <text x="400" y="515" text-anchor="middle" class="map-skills skill-text">Power BI · Qlik Sense · Tableau</text>
+    </g>
+    <g class="map-branch map-branch-5">
+     <circle cx="285" cy="355" r="4.5"/>
+     <text x="150" y="363" text-anchor="middle" class="map-category">Tools &amp; Platforms</text>
+     <line class="branch-rule" x1="40" y1="375" x2="260" y2="375"/>
+     <text x="150" y="400" text-anchor="middle" class="map-skills skill-text">Databricks · Excel</text>
+     <text x="150" y="418" text-anchor="middle" class="map-skills skill-text">Power Query · VBA</text>
+    </g>
+    <g class="map-branch map-branch-6">
+     <circle cx="285" cy="225" r="4.5"/>
+     <text x="150" y="150" text-anchor="middle" class="map-category">Enterprise Systems</text>
+     <line class="branch-rule" x1="40" y1="163" x2="260" y2="163"/>
+     <text x="150" y="188" text-anchor="middle" class="map-skills skill-text">SAP ERP · SAP S/4HANA · Oracle</text>
+    </g>
+   </svg>
+   <svg class="skills-map skills-map-mobile" viewBox="0 0 360 1010" role="img" aria-describedby="skills-map-mobile-desc">
+    <desc id="skills-map-mobile-desc">A central node connects to six vertically arranged skill categories, with all competencies listed below each category.</desc>
+    <path class="map-line" d="M180 78 V975"/>
+    <g class="map-hub">
+     <circle cx="180" cy="42" r="34"/>
+     <circle class="hub-ring" cx="180" cy="42" r="40"/>
+     <text x="180" y="39" text-anchor="middle" class="hub-title">DATA &amp;</text>
+     <text x="180" y="53" text-anchor="middle" class="hub-title">TECHNOLOGY</text>
+    </g>
+    <g class="map-branch map-branch-1">
+     <circle cx="180" cy="105" r="4"/><text x="180" y="132" text-anchor="middle" class="map-category">Data Engineering &amp; Processing</text>
+     <text x="180" y="155" text-anchor="middle" class="map-skills skill-text">ETL Workflows · Data Pipelines</text>
+     <text x="180" y="173" text-anchor="middle" class="map-skills skill-text">Data Modelling · Data Transformation</text>
+     <text x="180" y="191" text-anchor="middle" class="map-skills skill-text">Data Quality · Data Profiling</text>
+    </g>
+    <g class="map-branch map-branch-2">
+     <circle cx="180" cy="225" r="4"/><text x="180" y="252" text-anchor="middle" class="map-category">Data Governance &amp; Analytics</text>
+     <text x="180" y="275" text-anchor="middle" class="map-skills skill-text">Data Lineage · Data Verification</text>
+     <text x="180" y="293" text-anchor="middle" class="map-skills skill-text">Data Monitoring · Data Consistency</text>
+     <text x="180" y="311" text-anchor="middle" class="map-skills skill-text">Data Completeness · Data Governance</text>
+    </g>
+    <g class="map-branch map-branch-3">
+     <circle cx="180" cy="345" r="4"/><text x="180" y="372" text-anchor="middle" class="map-category">Programming Languages</text>
+     <text x="180" y="397" text-anchor="middle" class="map-skills skill-text">SQL · Python · C++</text>
+    </g>
+    <g class="map-branch map-branch-4">
+     <circle cx="180" cy="435" r="4"/><text x="180" y="462" text-anchor="middle" class="map-category">Data Visualisation</text>
+     <text x="180" y="487" text-anchor="middle" class="map-skills skill-text">Power BI · Qlik Sense · Tableau</text>
+    </g>
+    <g class="map-branch map-branch-5">
+     <circle cx="180" cy="525" r="4"/><text x="180" y="552" text-anchor="middle" class="map-category">Tools &amp; Platforms</text>
+     <text x="180" y="577" text-anchor="middle" class="map-skills skill-text">Databricks · Excel · Power Query · VBA</text>
+    </g>
+    <g class="map-branch map-branch-6">
+     <circle cx="180" cy="615" r="4"/><text x="180" y="642" text-anchor="middle" class="map-category">Enterprise Systems</text>
+     <text x="180" y="667" text-anchor="middle" class="map-skills skill-text">SAP ERP · SAP S/4HANA · Oracle</text>
+    </g>
+   </svg>
+  </div>
+  <div class="skills-profile">
+   <p class="skills-statement">Driven by curiosity and continuous learning, I see every new skill and experience as an opportunity to innovate and improve the way I work. I am always looking for new tools and smarter ways to approach challenges, and I particularly enjoy exploring opportunities to <strong>automate processes</strong>, <strong>simplify workflows</strong> and find more efficient ways to turn challenges into solutions.</p>
+   <section class="skills-education" aria-labelledby="education-title">
+    <h3 id="education-title">Education</h3>
+    <ol class="education-list">
+     <li><span class="education-date">2025 – Present</span><strong>Sapienza University of Rome</strong><span>Bachelor’s Degree in Astrophysics</span></li>
+     <li><span class="education-date">2018 – 2020</span><strong>University of Milan</strong><span>Master’s Degree in Political, Economic, and Social Sciences</span></li>
+     <li><span class="education-date">2012 – 2015</span><strong>University of Milan-Bicocca</strong><span>Bachelor’s Degree in Economics</span></li>
+    </ol>
+   </section>
+  </div>
+ </div>
+</section>
+<section class="page" id="why" aria-labelledby="why-title">
+ <div class="section-head why-editorial-head">
+  <div><h2 id="why-title">Why CERN?</h2></div><p>Where business meets science.</p>
+ </div>
+ <div class="why-editorial-columns">
+  <section class="why-editorial-side why-editorial-side--business" aria-labelledby="why-business-title">
+   <header class="why-editorial-side-head"><span class="why-kicker">WHAT I BRING</span><h3 id="why-business-title">Business &amp; Technology</h3></header>
+   <ol class="why-editorial-list">
+    <li><span class="why-index">01</span><div><h4>Business Analysis</h4><p>Working across different industries and client environments has strengthened my ability to engage with diverse stakeholders, understand their needs and bridge the gap between business requirements and technical solutions.</p></div></li>
+    <li><span class="why-index">02</span><div><h4>Enterprise Data</h4><p>I have worked with enterprise data processes, including data transformation, migration and reporting, helping connect information across systems.</p></div></li>
+    <li><span class="why-index">03</span><div><h4>Project Delivery</h4><p>I contribute to project delivery through analysis, validation, testing and collaboration with different teams and stakeholders.</p></div></li>
+   </ol>
+  </section>
+  <section class="why-editorial-side why-editorial-side--science" aria-labelledby="why-science-title">
+   <header class="why-editorial-side-head"><span class="why-kicker">WHY CERN</span><h3 id="why-science-title">Science &amp; Discovery</h3></header>
+   <ol class="why-editorial-list">
+    <li><span class="why-index">01</span><div><h4>Meaningful Impact</h4><p>I am motivated by the opportunity to contribute to the systems and processes that support scientific research.</p></div></li>
+    <li><span class="why-index">02</span><div><h4>Intellectual Challenge</h4><p>I enjoy working in environments where different disciplines, people and technologies come together to solve complex challenges.</p></div></li>
+    <li><span class="why-index">03</span><div><h4>Personal Connection</h4><p>My ongoing studies in Astrophysics reflect a genuine curiosity about the universe and make CERN a particularly meaningful destination for me.</p></div></li>
+   </ol>
+  </section>
+ </div>
+ <div class="why-convergence" role="img" aria-label="Business data flows and scientific particle trajectories converging at a single point">
+  <svg class="why-convergence-svg" viewBox="0 0 1000 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+   <defs>
+    <linearGradient id="why-left-flow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#18334b" stop-opacity=".12"/><stop offset="1" stop-color="#087e91"/></linearGradient>
+    <linearGradient id="why-right-flow" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#18334b" stop-opacity=".12"/><stop offset="1" stop-color="#23b8cf"/></linearGradient>
+    <radialGradient id="why-core"><stop offset="0" stop-color="#23b8cf" stop-opacity=".95"/><stop offset="1" stop-color="#087e91" stop-opacity="0"/></radialGradient>
+   </defs>
+   <g fill="none" stroke="url(#why-left-flow)" stroke-width="1.5">
+    <path d="M42 32 L150 78 L265 38 L365 92 L500 95 M68 145 L178 112 L265 155 L365 92 L500 95 M150 78 L178 112 M265 38 L265 155 M365 92 L430 48 L500 95"/>
+    <path d="M42 32 L68 145 M150 78 L265 38 M178 112 L365 92" stroke-dasharray="3 7"/>
+   </g>
+   <g fill="#087e91"><circle cx="42" cy="32" r="4"/><circle cx="68" cy="145" r="3.5"/><circle cx="150" cy="78" r="5"/><circle cx="178" cy="112" r="3"/><circle cx="265" cy="38" r="4"/><circle cx="265" cy="155" r="4"/><circle cx="365" cy="92" r="5"/><circle cx="430" cy="48" r="3"/></g>
+   <g fill="none" stroke="url(#why-right-flow)" stroke-width="1.5">
+    <path d="M958 32 C835 5 770 45 690 80 S565 100 500 95 M932 150 C835 180 760 143 690 112 S565 90 500 95 M865 25 C790 75 790 120 865 165 M780 25 C710 62 710 128 780 165" />
+    <path d="M780 25 C710 62 710 128 780 165" stroke-dasharray="3 7"/>
+    <path d="M690 80 Q620 20 565 60 Q535 82 500 95 M690 112 Q620 170 565 130 Q535 108 500 95"/>
+   </g>
+   <g fill="#23b8cf"><circle cx="958" cy="32" r="3.5"/><circle cx="932" cy="150" r="4"/><circle cx="865" cy="25" r="3"/><circle cx="865" cy="165" r="3.5"/><circle cx="780" cy="25" r="4"/><circle cx="780" cy="165" r="3"/><circle cx="690" cy="80" r="4"/><circle cx="690" cy="112" r="4"/></g>
+   <circle cx="500" cy="95" r="25" fill="url(#why-core)"/><circle cx="500" cy="95" r="7" fill="#087e91"/><circle cx="500" cy="95" r="2.5" fill="#fff"/>
+   <path d="M500 68 V122 M473 95 H527" stroke="#23b8cf" stroke-width=".8" opacity=".65"/>
+  </svg>
+ </div>
+ <div class="why-conclusion"><h3>One connection.</h3><p>My professional experience meets my scientific curiosity.</p></div>
+</section>
+</main>
+<footer class="footer"><span>Stefania Gallo · Business Analyst application</span></footer>
+</div>
+<script>
+(()=>{
+ const pages=['home','why','about','experience','skills'];
+ const pageTitles={home:'Home',about:'About me',experience:'Experience',skills:'Skills',why:'Why CERN'};
+ let current=0;
+ const nav=[...document.querySelectorAll('[data-page]')];
+ const sections=pages.map(id=>document.getElementById(id));
+ const menu=document.getElementById('mainNav');
+ const toggle=document.getElementById('menuToggle');
+ const shell=document.querySelector('.shell');
+ const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ function showPage(id){
+  const index=pages.indexOf(id);
+  if(index<0)return;
+  current=index;
+  shell.classList.remove('experience-expanded');
+  sections.forEach((section,n)=>{
+   section.classList.toggle('active',n===index);
+   section.setAttribute('aria-hidden',n===index?'false':'true');
+  });
+  if(id==='skills'){
+   const section=document.getElementById('skills');
+   if(!section.classList.contains('skills-animated'))requestAnimationFrame(()=>section.classList.add('skills-animated'));
+  }
+  if(id==='why'){
+   const section=document.getElementById('why');
+   if(!section.classList.contains('why-animated'))requestAnimationFrame(()=>section.classList.add('why-animated'));
+  }
+  if(id==='about'){
+   const cards=document.querySelectorAll('#about .about-panel');
+   cards.forEach(card=>card.classList.remove('about-enter'));
+   void document.getElementById('about').offsetWidth;
+   cards.forEach(card=>card.classList.add('about-enter'));
+  }
+  nav.forEach(button=>{
+   if(button.dataset.page===id)button.setAttribute('aria-current','page');
+   else button.removeAttribute('aria-current');
+  });
+  menu.classList.remove('open');
+  toggle.setAttribute('aria-expanded','false');
+  window.scrollTo({top:0,behavior:reduceMotion()?'auto':'smooth'});
+  document.title=`${pageTitles[id]} — Hello, CERN! | Stefania Gallo`;
+ }
+
+ const experienceToggle=document.getElementById('experienceToggle');
+ const experienceSection=document.getElementById('experience');
+ const experienceOverview=document.getElementById('experienceOverview');
+ const experienceFull=document.getElementById('experienceFull');
+ if(experienceToggle&&experienceSection&&experienceOverview&&experienceFull){
+  experienceFull.querySelectorAll('summary').forEach(summary=>summary.addEventListener('click',event=>event.preventDefault()));
+  experienceToggle.addEventListener('click',()=>{
+   const expanded=experienceToggle.getAttribute('aria-expanded')!=='true';
+   experienceSection.classList.toggle('is-full',expanded);
+   shell.classList.toggle('experience-expanded',expanded);
+   experienceToggle.setAttribute('aria-expanded',String(expanded));
+   experienceToggle.textContent=expanded?'Back to overview':'Explore responsibilities & projects';
+   experienceOverview.setAttribute('aria-hidden',String(expanded));
+   experienceFull.setAttribute('aria-hidden',String(!expanded));
+   if(!expanded)window.scrollTo({top:0,behavior:reduceMotion()?'auto':'smooth'});
+  });
+ }
+ nav.forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.page)));
+ document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.go)));
+ toggle.addEventListener('click',()=>{
+  const open=menu.classList.toggle('open');
+  toggle.setAttribute('aria-expanded',String(open));
+ });
+ document.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey)return;
+  if(event.key==='Escape'){
+   menu.classList.remove('open');
+   toggle.setAttribute('aria-expanded','false');
+  }
+ });
+ showPage('home');
+})();
+</script>
+</body>
+</html>
